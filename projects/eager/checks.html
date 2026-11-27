@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAGER study · Sprint two checks</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #24342f; background: #f6f3e9; }
+main { max-width: 40rem; margin: 10vh auto; padding: 1.5rem; }
+h1 { font-family: Georgia, serif; font-size: clamp(2rem, 7vw, 3.6rem); }
+p { line-height: 1.6; }
+button { font: inherit; background: #175747; color: white; padding: .7em 1em; border: 0; border-radius: .4em; cursor: pointer; }
+output { display: block; margin-top: 1em; font-weight: 600; white-space: pre-line; }
+</style>
+<main>
+<p>Gurshmeer Singh · EAGER paper study</p>
+<h1>The test the team missed</h1>
+<p>In my scripted sprint, the product owner asks for a nonempty password. The first test uses only the word <code>maple</code>. When the team reviews its failure card, the tester adds the missing empty-input case.</p>
+<p>This excerpt runs the corrected input rule on both fixed examples in your browser.</p>
+<button id="run" type="button">Run both checks</button>
+<output id="results" aria-live="polite"></output>
+</main>
+<script>
+const acceptsInput = value => value.trim().length > 0;
+document.querySelector('#run').addEventListener('click', () => {
+  const cases = [['Empty string', '', false], ['The word “maple”', 'maple', true]];
+  const results = cases.map(([label, input, expected]) => {
+    const accepted = acceptsInput(input);
+    return label + ' → ' + (accepted ? 'accepted' : 'rejected') +
+      ' (' + (accepted === expected ? 'pass' : 'fail') + ')';
+  });
+  document.querySelector('#results').textContent = results.join('\n');
+});
+</script>
+</html>
