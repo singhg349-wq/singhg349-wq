@@ -2,42 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAIA, MacEwan Artificial Intelligence Alliance</title>
 <meta name="description" content="MAIA is the student AI club at MacEwan University in Edmonton. Any program, no coding needed.">
 <meta property="og:title" content="MAIA, the student AI club at MacEwan">
 <meta property="og:description" content="Any program, no coding needed.">
+<meta property="og:url" content="https://singhg349-wq.github.io/singhg349-wq/maia/">
 <meta name="theme-color" content="#ff5a4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23260a12'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff5a4a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<style>
-body{background:#ff5a4a;color:#260a12}
-.top{min-height:min(100svh,900px);display:grid;grid-template:auto 1fr auto/minmax(0,1fr);padding:20px max(6vw,20px) 40px;gap:24px}
-.top nav a{color:#260a12}
-.word{font:900 clamp(4.6rem,26.4vw,26rem)/.8 Anybody,Impact,sans-serif;font-stretch:130%;letter-spacing:-.05em;margin:0 0 0 -.04em;align-self:center;display:flex;justify-content:space-between}
-.word span{transition:font-stretch .5s,font-weight .5s}
-@media(hover:hover){.word:hover span{font-stretch:80%}.word span:hover{font-stretch:150%;color:#fff4ee}}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}
-.row p:first-child{font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.3;font-weight:600;max-width:23em}
-.dark{background:#260a12;color:#ffe6da;padding:15px 26px;border-radius:99px;font-weight:700;text-decoration:none}
-.dark:hover{background:#fff4ee;color:#260a12}
-.did{background:#1c0d1e;color:#fff4ee}
-.did h2,.next h2{font-size:clamp(2.1rem,4.6vw,4.3rem);font-stretch:118%}
-.did ol{list-style:none;padding:0;margin:clamp(28px,4vw,56px) 0 0}
-.did li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 32px;padding:24px 0;border-top:1px solid #ffffff2e}
-.did li b{font-size:1.15rem}.did li p{max-width:40em}
-.next{background:#fff4ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,96px)}
-.next p+p{margin-top:16px}.next .dark{display:inline-block;margin-top:28px;overflow-wrap:anywhere}
-@media(max-width:700px){.did li,.next{grid-template-columns:minmax(0,1fr)}.top{min-height:min(88svh,700px)}}
-@media(prefers-reduced-motion:reduce){.word span{transition:none}}
-</style>
+<link rel="stylesheet" href="club.css">
 </head>
 <body>
 <header class="top">
-  <nav aria-label="Main"><a href="#did">What we’ve done</a><a href="#join">Join</a><a href="../">Founder’s site</a></nav>
-  <h1 class="word" aria-label="MAIA"><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">I</span><span aria-hidden="true">A</span></h1>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <nav aria-label="Main"><a href="#did">Our first term</a><a href="#us">Who we are</a><a href="#join">Join</a></nav>
+  <h1>MAIA</h1>
   <div class="row">
-    <p>The MacEwan Artificial Intelligence Alliance is the student AI club at MacEwan University. Every program is welcome, and you don’t need to code.</p>
-    <p><a class="dark" href="#join">Join the club</a></p>
+    <p class="what">The MacEwan Artificial Intelligence Alliance. We’re the student AI club at MacEwan University. Every program is welcome, and you don’t need to code.</p>
+    <a class="btn" href="#join">Join the club</a>
   </div>
 </header>
 <main>
@@ -45,20 +29,30 @@ body{background:#ff5a4a;color:#260a12}
   <h2 id="did-h">Our first term</h2>
   <ol>
     <li><b>September 2026</b><p>MAIA starts with one student asking others, one conversation at a time.</p></li>
-    <li><b>Fall 2026</b><p>The Students’ Association of MacEwan University approves MAIA as an official student club, with a constitution and a faculty advisor.</p></li>
-    <li><b>November 19, 2026</b><p>Our first meet and greet, supported by a SAMU event grant.</p></li>
-    <li><b>November 2026</b><p>A booth at the business students’ Pro Day, run by our executive team.</p></li>
-    <li><b>By December</b><p>30 students are part of the club.</p></li>
+    <li><b>Fall 2026</b><p>The Students’ Association of MacEwan University approves us as an official club, with a constitution and a faculty advisor.</p></li>
+    <li><b>November 19</b><p>Our first meet and greet, supported by a SAMU event grant.</p></li>
+    <li><b>November</b><p>A booth at the business students’ Pro Day, run by our executive team.</p></li>
   </ol>
 </section>
-<section class="band next" id="join" aria-labelledby="join-h">
+<section class="band us" id="us" aria-labelledby="us-h">
+  <div>
+    <h2 id="us-h">Thirty of us so far</h2>
+    <p class="what">The dark dot is the one who started it. The empty one is yours.</p>
+    <p>You don’t have to write code. If you’re curious about AI, or worried about it, come and talk about it with us.</p>
+  </div>
+  <div class="heads" id="heads" role="img" aria-label="Thirty filled dots, one for each member, and one empty dot for you."></div>
+</section>
+<section class="band join" id="join" aria-labelledby="join-h">
   <h2 id="join-h">Come to the next one</h2>
   <div>
-    <p>We’re on winter break. Email us and we’ll tell you when the next meeting is and send you an invite to our Discord.</p>
+    <p>We’re on winter break. Email us and we’ll tell you when the next meeting is, and send you an invite to our Discord.</p>
     <p>You can also write to us if you’d like to speak, run a workshop or support an event.</p>
-    <a class="dark" href="mailto:macewanaialliance@gmail.com?subject=Joining%20MAIA">macewanaialliance@gmail.com</a>
+    <a class="btn" href="mailto:macewanaialliance@gmail.com?subject=Joining%20MAIA">macewanaialliance@gmail.com</a>
   </div>
 </section>
 </main>
+<footer class="foot band"><p>MacEwan Artificial Intelligence Alliance, Edmonton</p><p>Founded by <a href="../index.html">Gurshmeer Singh</a></p></footer>
+<script>document.getElementById('heads').innerHTML = '<i></i>'.repeat(31);</script>
+<script src="../field.js"></script>
 </body>
 </html>

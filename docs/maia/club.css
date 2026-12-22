@@ -1,0 +1,31 @@
+body{background:#ff5a4a;color:#260a12}
+.top{position:relative;min-height:100svh;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);gap:20px;padding:20px max(6vw,20px) clamp(28px,6vh,64px);overflow:hidden}
+.top nav,.top .row{z-index:2}
+#field{position:absolute;inset:0;margin:0;height:100%;cursor:default}
+.top h1{font-size:22vw;font-stretch:140%;letter-spacing:-.04em;align-self:center}
+.gl .top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gl .top .row{grid-row:3}
+.top .row{position:relative}
+.top .what{flex:1 1 420px;max-width:27em;margin:0;font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.28}
+.btn{background:#260a12;color:#ffe6da;font-size:1.12rem;padding:17px 30px;transition:transform .25s}
+.btn:hover{background:#fff4ee;color:#260a12;transform:scale(1.05)}
+main h2{font-size:clamp(2.1rem,5.4vw,5rem);font-stretch:125%;letter-spacing:-.02em}
+.did{background:#1c0d1e;color:#fff4ee}
+.did ol{list-style:none;padding:0;margin:clamp(32px,5vw,72px) 0 0}
+.did li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:6px 32px;padding:clamp(20px,2.6vw,34px) 0;border-top:1px solid #ffffff2e;align-items:baseline}
+.did b{font:800 clamp(1.4rem,2.8vw,2.5rem)/1.1 Anybody,Impact,sans-serif;font-stretch:115%;color:#ff8d6e}
+.did p{font-size:1.15rem;max-width:36em}
+.us{background:#d4e8f0;color:#10262f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,7vw,120px);align-items:center}
+.us p{max-width:32em}
+.heads{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.heads i{aspect-ratio:1;border-radius:50%;background:#ff5a4a;transition:transform .35s}
+.heads i:first-child{background:#10262f}
+.heads i:last-child{background:none;border:3px dashed #10262f}
+.heads i:hover{transform:scale(1.22)}
+.join{background:#fff4ee;color:#260a12;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,96px)}
+.join p{font-size:1.15rem;max-width:32em}.join p+p{margin-top:16px}
+.join .btn{display:inline-block;margin-top:30px;background:#ff5a4a;color:#260a12}
+.join .btn:hover{background:#260a12;color:#ffe6da}
+.foot{background:#260a12;color:#ffe6da;padding-block:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
+@media(max-width:760px){.did li,.us,.join{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.btn,.heads i{transition:none}}

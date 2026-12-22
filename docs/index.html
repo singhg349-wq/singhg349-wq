@@ -19,14 +19,15 @@
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 
+<div class="stage">
+<canvas id="field" aria-hidden="true"></canvas>
 <header class="hero">
   <nav aria-label="Main">
-    <a href="#work">Projects</a>
     <a href="#maia">MAIA</a>
+    <a href="#work">Projects</a>
     <a href="#experience">Experience</a>
     <a href="Gurshmeer_Singh_Resume.pdf">Resume</a>
   </nav>
-  <canvas id="globe" role="img" aria-label="Globe drawn in dots. Each dot is coloured by how fast its air temperature changed from 1980 to 2025. The Arctic is warming fastest."></canvas>
   <div class="intro">
     <h1>Gurshmeer<br>Singh</h1>
     <p class="lede">I study computer science at MacEwan University in Edmonton, and I’m looking for a software internship from May to August 2027, here or remote.</p>
@@ -40,9 +41,23 @@
   <div class="readout">
     <p id="read" aria-live="off"><strong>+0.19 °C</strong> per decade near Edmonton</p>
     <div class="scale" aria-hidden="true"><span>cooling</span><i></i><span>warming</span></div>
-    <p class="note">Drag the globe, or point at a dot. These are the 1980–2025 trends my project TrendTrace computed from NASA MERRA-2 temperatures.</p>
+    <p class="note">Drag the globe, or point at a dot, then scroll. These are the 1980–2025 trends my project TrendTrace computed from NASA MERRA-2 temperatures.</p>
   </div>
 </header>
+
+<section class="maia" id="maia" aria-labelledby="maia-h">
+  <div class="pane">
+    <h2 id="maia-h">MAIA</h2>
+    <div class="row">
+      <div>
+        <p class="what">I started MacEwan’s student AI club. In September it was just me. By December we were 30.</p>
+        <p>I wrote the MacEwan Artificial Intelligence Alliance’s constitution, took it through students’ association approval, and pitched it to a lecture of more than 80 people.</p>
+      </div>
+      <a class="btn" id="club" href="maia/index.html">Go to the club’s website</a>
+    </div>
+  </div>
+</section>
+</div>
 
 <main id="work">
 
@@ -54,8 +69,14 @@
     <p class="stack">Kotlin, Jetpack Compose, Room with SQLCipher, Firebase, TypeScript</p>
   </div>
   <aside>
-    <p class="big">Why no screenshots?</p>
-    <p>The app protects people by not looking like what it is. Showing its screens here would work against the people it is for, so I’m happy to walk through it in a conversation instead.</p>
+    <h3 class="big">Try to change a note</h3>
+    <ol id="chain">
+      <li><label for="n1">Note 1</label><input id="n1" value="Monday: 14 missed calls" autocomplete="off"><code></code></li>
+      <li><label for="n2">Note 2</label><input id="n2" value="Tuesday: he waited outside my work" autocomplete="off"><code></code></li>
+      <li><label for="n3">Note 3</label><input id="n3" value="Friday: told my sister" autocomplete="off"><code></code></li>
+    </ol>
+    <p class="verdict"><span id="verdict" role="status">Each note is locked to the one before it.</span> <button id="restore" hidden>Put it back</button></p>
+    <p class="small">A small demo of the idea with made-up notes, not the app itself. I don’t show its screens, because it protects people by not looking like what it is.</p>
   </aside>
 </article>
 
@@ -102,19 +123,6 @@
   </ul>
 </section>
 
-<section class="band maia" id="maia" aria-labelledby="maia-h">
-  <div>
-    <h2 id="maia-h">I started MAIA</h2>
-    <p class="what">The MacEwan Artificial Intelligence Alliance did not exist in August 2026. I founded it, wrote its constitution, and took it through students’ association approval.</p>
-    <p class="go"><a href="maia/">Visit the MAIA page</a></p>
-  </div>
-  <dl>
-    <div><dt>30</dt><dd>students, up from just me</dd></div>
-    <div><dt>80+</dt><dd>people in the lecture where I pitched the club</dd></div>
-    <div><dt>2</dt><dd>events in the first term: a meet and greet, and a Pro Day booth</dd></div>
-  </dl>
-</section>
-
 <section class="band exp" id="experience" aria-labelledby="exp-h">
   <h2 id="exp-h">Experience</h2>
   <ol>
@@ -136,6 +144,7 @@
   </p>
 </footer>
 <script src="globe.js"></script>
-<script src="main.js"></script>
+<script src="field.js"></script>
+<script src="chain.js"></script>
 </body>
 </html>
