@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MAIA, MacEwan Artificial Intelligence Alliance</title>
+<meta name="description" content="MAIA is the student AI club at MacEwan University in Edmonton. Any program, no coding needed.">
+<meta property="og:title" content="MAIA, the student AI club at MacEwan">
+<meta property="og:description" content="Any program, no coding needed.">
+<meta name="theme-color" content="#ff5a4a">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#ff5a4a;color:#260a12}
+.top{min-height:min(100svh,900px);display:grid;grid-template:auto 1fr auto/minmax(0,1fr);padding:20px max(6vw,20px) 40px;gap:24px}
+.top nav a{color:#260a12}
+.word{font:900 clamp(4.6rem,26.4vw,26rem)/.8 Anybody,Impact,sans-serif;font-stretch:130%;letter-spacing:-.05em;margin:0 0 0 -.04em;align-self:center;display:flex;justify-content:space-between}
+.word span{transition:font-stretch .5s,font-weight .5s}
+@media(hover:hover){.word:hover span{font-stretch:80%}.word span:hover{font-stretch:150%;color:#fff4ee}}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}
+.row p:first-child{font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.3;font-weight:600;max-width:23em}
+.dark{background:#260a12;color:#ffe6da;padding:15px 26px;border-radius:99px;font-weight:700;text-decoration:none}
+.dark:hover{background:#fff4ee;color:#260a12}
+.did{background:#1c0d1e;color:#fff4ee}
+.did h2,.next h2{font-size:clamp(2.1rem,4.6vw,4.3rem);font-stretch:118%}
+.did ol{list-style:none;padding:0;margin:clamp(28px,4vw,56px) 0 0}
+.did li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 32px;padding:24px 0;border-top:1px solid #ffffff2e}
+.did li b{font-size:1.15rem}.did li p{max-width:40em}
+.next{background:#fff4ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,96px)}
+.next p+p{margin-top:16px}.next .dark{display:inline-block;margin-top:28px;overflow-wrap:anywhere}
+@media(max-width:700px){.did li,.next{grid-template-columns:minmax(0,1fr)}.top{min-height:min(88svh,700px)}}
+@media(prefers-reduced-motion:reduce){.word span{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main"><a href="#did">What we’ve done</a><a href="#join">Join</a><a href="../">Founder’s site</a></nav>
+  <h1 class="word" aria-label="MAIA"><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">I</span><span aria-hidden="true">A</span></h1>
+  <div class="row">
+    <p>The MacEwan Artificial Intelligence Alliance is the student AI club at MacEwan University. Every program is welcome, and you don’t need to code.</p>
+    <p><a class="dark" href="#join">Join the club</a></p>
+  </div>
+</header>
+<main>
+<section class="band did" id="did" aria-labelledby="did-h">
+  <h2 id="did-h">Our first term</h2>
+  <ol>
+    <li><b>September 2026</b><p>MAIA starts with one student asking others, one conversation at a time.</p></li>
+    <li><b>Fall 2026</b><p>The Students’ Association of MacEwan University approves MAIA as an official student club, with a constitution and a faculty advisor.</p></li>
+    <li><b>November 19, 2026</b><p>Our first meet and greet, supported by a SAMU event grant.</p></li>
+    <li><b>November 2026</b><p>A booth at the business students’ Pro Day, run by our executive team.</p></li>
+    <li><b>By December</b><p>30 students are part of the club.</p></li>
+  </ol>
+</section>
+<section class="band next" id="join" aria-labelledby="join-h">
+  <h2 id="join-h">Come to the next one</h2>
+  <div>
+    <p>We’re on winter break. Email us and we’ll tell you when the next meeting is and send you an invite to our Discord.</p>
+    <p>You can also write to us if you’d like to speak, run a workshop or support an event.</p>
+    <a class="dark" href="mailto:macewanaialliance@gmail.com?subject=Joining%20MAIA">macewanaialliance@gmail.com</a>
+  </div>
+</section>
+</main>
+</body>
+</html>
