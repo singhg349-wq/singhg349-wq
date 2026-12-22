@@ -94,27 +94,44 @@
   <div class="text">
     <h2>TrendTrace</h2>
     <p class="what">Find out if the place you live is really warming, or just had a few odd years.</p>
-    <p>Climate numbers are easy to cherry-pick. Choose anywhere on Earth and TrendTrace tells you in plain words whether the change is real. When the evidence is weak, it says so.</p>
+    <p>Pick the right ten years and you can prove almost anything about the weather. Choose anywhere on Earth and TrendTrace tells you in plain words whether the change is real. When the evidence is weak, it says so.</p>
     <p>I built it on my own for NASA Space Apps 2026, and the globe at the top of this page runs on its results.</p>
     <p class="go"><a href="https://trendtrace.earth-trend-detective-frontend.workers.dev">Try your hometown</a> <a href="https://github.com/singhg349-wq/earth-trend-detective">See the code</a></p>
     <details><summary>What’s under the hood</summary><p>Python boils 231 GB of NASA and NOAA records down to small files, so the statistics run in your browser with no server. TypeScript, React and MapLibre on the front.</p></details>
   </div>
-  <figure><img src="img/trendtrace.webp" width="1440" height="900" alt="TrendTrace showing Alberta winter temperature: plus 0.176 degrees per decade, marked No clear trend, with a p-value of 0.289." loading="lazy"></figure>
+  <aside class="play" id="years" hidden>
+    <h3 class="big">Cherry-pick the years</h3>
+    <p class="ctl"><label for="city">City</label> <select id="city"><option>Edmonton</option><option>Delhi</option><option>Toronto</option><option>London</option><option>Cairo</option><option>Sydney</option></select> <button id="lie" type="button">Lie to me</button><button id="honest" type="button" hidden>Show all the years</button></p>
+    <svg id="plot" viewBox="0 0 640 250" role="img"></svg>
+    <p class="small" id="tip">Each dot is one year.</p>
+    <div class="pair"><label>From <input type="range" id="from" min="0" max="45" value="0"></label><label>To <input type="range" id="to" min="0" max="45" value="45"></label></div>
+    <p class="out" id="rate"></p>
+    <p id="says" role="status"></p>
+    <p class="small">Real NASA temperatures, 1980 to 2025.</p>
+  </aside>
 </article>
 
 <article class="band yard flip">
   <div class="text">
     <h2>YardSense</h2>
     <p class="what">Stop paying to rent a machine your own company already has.</p>
-    <p>When a job needs a lift, the right one may be sitting idle at a sister company. YardSense says whether to move it, rent one or buy one, shows what each choice costs, and changes its answer when a project slips.</p>
+    <p>Your lift is asleep in a yard across town while you pay for a stranger’s. YardSense says whether to move it, rent one or buy one, shows what each choice costs, and changes its answer when a project slips.</p>
     <p>It was my idea, and five of us built it in one weekend at natHacks 2026. A construction professional helped us see where this planning breaks down. It’s a prototype running on made-up projects.</p>
     <p class="go"><a href="https://github.com/singhg349-wq/yardsense-nathacks26">See the code</a></p>
     <details><summary>What’s under the hood</summary><p>Python, FastAPI, SQLite and React. I built the cost model, checked its picks against an exact solver, and made most of the interface.</p></details>
   </div>
-  <figure><img src="img/yardsense.webp" width="1440" height="900" alt="YardSense timeline after one project slips six weeks: two recommendations change and the affected rentals are listed." loading="lazy"></figure>
+  <aside class="play" id="lift" hidden>
+    <h3 class="big">Make a job run late</h3>
+    <div class="weeks" aria-hidden="true"><span class="job tower">Tower has your lift</span><span class="job clinic">Clinic needs it</span></div>
+    <label for="late">The tower is <b id="late-is"></b></label><input type="range" id="late" min="0" max="6" value="0">
+    <label for="far">Your lift is <b id="far-is"></b></label><input type="range" id="far" min="10" max="800" step="10" value="60">
+    <div role="status"><p class="out" id="answer"></p><p id="because"></p></div>
+    <dl class="cost"><dt>Move yours</dt><dd><i id="move-bar"></i><span id="move-is"></span></dd><dt>Rent one</dt><dd><i id="rent-bar"></i><span id="rent-is"></span></dd></dl>
+    <p class="small">A 60 ft lift for two weeks, at the prototype’s sample prices. The full version also weighs buying one.</p>
+  </aside>
 </article>
 
-<article class="band digest flip">
+<article class="band digest">
   <div class="text">
     <h2>Wireless District Digest</h2>
     <p class="what">Show a manager where the selling hours went, so salespeople can get back to selling.</p>
@@ -123,19 +140,24 @@
     <p class="go"><a href="https://singhg349-wq.github.io/retail-wireless-digest/example_output/digest.html">See a sample report</a> <a href="https://github.com/singhg349-wq/retail-wireless-digest">See the code</a></p>
     <details><summary>What’s under the hood</summary><p>Python with nothing extra to install, tested on data with mistakes planted on purpose.</p></details>
   </div>
-  <figure><img src="img/digest.webp" width="1440" height="1094" alt="Digest report with made-up data: 29 hours of wireless time spent on cash or shipping, by store." loading="lazy"></figure>
+  <aside class="play" hidden>
+    <h3 class="big">Send your phone expert to the cash</h3>
+    <p>Tap an hour to pull them off the floor.</p>
+    <div class="week" id="week" role="group" aria-label="One week of hours"></div>
+    <div role="status"><p class="out" id="lost"></p><p id="lost-more"></p></div>
+  </aside>
 </article>
 
 <section class="band shelf" id="library" aria-labelledby="lib-h">
   <div>
     <h2 id="lib-h">On my shelf</h2>
-    <p class="what">War, attention, and what a mind even is.</p>
+    <p class="what">Philosophers, dragons and one very bad detention.</p>
     <a class="btn" href="library/index.html">Walk into my library</a>
   </div>
   <a class="trio" href="library/index.html" aria-hidden="true" tabindex="-1">
-    <span class="book" style="--c:#ff5a4a;--k:#260a12;--w:1;--d:.2"><b><em>On War</em><small>Carl von Clausewitz</small></b><i></i><u></u></span>
-    <span class="book" style="--c:#1c0d1e;--k:#ffe6da;--w:1;--d:.13"><b><em>The Shallows</em><small>Nicholas Carr</small></b><i></i><u></u></span>
-    <span class="book" style="--c:#43202d;--k:#ffe6da;--w:1;--d:.17;--e:.142"><b><em>Meditations</em><small>Marcus Aurelius</small></b><i></i><u></u></span>
+    <span class="book" style="--c:#ff6a59;--k:#260a12;--w:1;--d:.2"><b><em>On War</em><small>Carl von Clausewitz</small></b><i></i><u></u></span>
+    <span class="book" style="--c:#5b6a92;--k:#fff4ee;--w:1;--d:.13"><b><em>A Game of Thrones</em><small>George R. R. Martin</small></b><i></i><u></u></span>
+    <span class="book" style="--c:#e2ab68;--k:#2a1206;--w:1;--d:.17;--e:.128"><b><em>Meditations</em><small>Marcus Aurelius</small></b><i></i><u></u></span>
   </a>
 </section>
 
@@ -156,7 +178,7 @@
     <li><h3>Solutions Specialist, Prime Communications Canada</h3><p class="when">Aug 2025 to Jan 2026</p><p>Sold more than 100 phones in three months, and handled account setup, billing and troubleshooting.</p></li>
     <li><h3>BSc Computer Science, minor in Cybersecurity, MacEwan University</h3><p class="when">Expected April 2028</p><p>Software engineering, data structures and algorithms, operating systems, systems programming, information security.</p></li>
   </ol>
-  <p class="run">Away from the keyboard I run. I finished the Edmonton Marathon, all 42.2 km of it, in 2025 and again in 2026.</p>
+  <p class="run">Away from the keyboard I run. I finished the Edmonton Marathon in 2025. All 42.2 km of it. Then I signed up again and finished it in 2026, so nobody can say it was an accident.</p>
 </section>
 </main>
 
@@ -173,5 +195,6 @@
 <script src="field.js"></script>
 <script src="chain.js"></script>
 <script src="stack.js"></script>
+<script src="demos.js"></script>
 </body>
 </html>

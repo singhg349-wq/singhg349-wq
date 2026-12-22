@@ -17,7 +17,7 @@
 
   // Colours for each band of warming, in thousandths of a degree per decade.
   const LIMITS = [-150, -40, 60, 130, 200, 280, 380, 520];
-  const COLOURS = ['7d6a84', '9d8ba3', 'cbbcc9', 'ffe9df', 'ffcdb9', 'ffa78f', 'ff8370', 'ff6a59', 'ff5a4a']
+  const COLOURS = ['6f7fae', '94a1c8', 'c9c9dc', 'ffe9df', 'ffcdb9', 'ffa78f', 'ff8370', 'ff6a59', 'ff5a4a']
     .map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
 
   const sphere = [], look = [];
