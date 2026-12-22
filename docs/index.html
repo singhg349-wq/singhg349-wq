@@ -19,18 +19,21 @@
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 
-<div class="stage">
+<div class="stage" id="stage">
+<span class="stop" id="story"></span><span class="stop" id="club-stop"></span>
+<div class="pin">
 <canvas id="field" aria-hidden="true"></canvas>
-<header class="hero">
+<header class="panel hero" id="hero">
   <nav aria-label="Main">
-    <a href="#maia">MAIA</a>
+    <a href="#club-stop">MAIA</a>
     <a href="#work">Projects</a>
+    <a href="library/index.html">Library</a>
     <a href="#experience">Experience</a>
-    <a href="Gurshmeer_Singh_Resume.pdf">Resume</a>
   </nav>
   <div class="intro">
     <h1>Gurshmeer<br>Singh</h1>
-    <p class="lede">I study computer science at MacEwan University in Edmonton, and I’m looking for a software internship from May to August 2027, here or remote.</p>
+    <p class="why">I fix what I see.</p>
+    <p class="lede">When something isn’t working for people, I build the thing that helps. I’m looking for a software internship from May to August 2027, in Edmonton or remote.</p>
     <p class="links">
       <a class="btn" href="Gurshmeer_Singh_Resume.pdf">Get my resume</a>
       <a href="https://github.com/singhg349-wq">GitHub</a>
@@ -38,25 +41,31 @@
       <a href="mailto:gurshmeer115@gmail.com">Email</a>
     </p>
   </div>
-  <div class="readout">
-    <p id="read" aria-live="off"><strong>+0.19 °C</strong> per decade near Edmonton</p>
-    <div class="scale" aria-hidden="true"><span>cooling</span><i></i><span>warming</span></div>
-    <p class="note">Drag the globe, or point at a dot, then scroll. These are the 1980–2025 trends my project TrendTrace computed from NASA MERRA-2 temperatures.</p>
-  </div>
+  <p class="readout"><span id="read"><strong>+0.19 °C</strong> per decade near Edmonton</span> <span class="note">Each dot is how fast that place has warmed since 1980. Drag the globe, then scroll.</span></p>
 </header>
 
-<section class="maia" id="maia" aria-labelledby="maia-h">
-  <div class="pane">
-    <h2 id="maia-h">MAIA</h2>
-    <div class="row">
-      <div>
-        <p class="what">I started MacEwan’s student AI club. In September it was just me. By December we were 30.</p>
-        <p>I wrote the MacEwan Artificial Intelligence Alliance’s constitution, took it through students’ association approval, and pitched it to a lecture of more than 80 people.</p>
-      </div>
-      <a class="btn" id="club" href="maia/index.html">Go to the club’s website</a>
+<section class="panel place" id="india" aria-labelledby="india-h">
+  <h2 id="india-h">I came here from India</h2>
+  <p class="names"><span lang="pa">ਗੁਰਸ਼ਮੀਰ ਸਿੰਘ</span><span lang="hi">गुरशमीर सिंह</span><span>Gurshmeer Singh</span></p>
+  <p class="sub">Three ways to write my name, for the three languages I speak: Punjabi, Hindi and English.</p>
+</section>
+
+<section class="panel place" id="edmonton" aria-labelledby="edm-h">
+  <h2 id="edm-h">and made Edmonton home</h2>
+  <p class="sub">I study computer science at MacEwan University, and this fall I started its student AI club.</p>
+</section>
+
+<section class="panel maia" id="maia" aria-labelledby="maia-h">
+  <h2 id="maia-h">MAIA</h2>
+  <div class="row">
+    <div>
+      <p class="what">In September it was just me. By December we were 30.</p>
+      <p>The MacEwan Artificial Intelligence Alliance is open to every program, coder or not. People have made friends, picked up a new tool or started a project through it.</p>
     </div>
+    <a class="btn" id="club" href="maia/index.html">Go to the club’s website</a>
   </div>
 </section>
+</div>
 </div>
 
 <main id="work">
@@ -64,9 +73,10 @@
 <article class="band deals">
   <div class="text">
     <h2>D.E.A.L.S.</h2>
-    <p class="what">A private safety app for people facing domestic abuse.</p>
-    <p>A native Android app built by a team of five in our software engineering course, with input from Warriors Way Forward. I was Scrum Master across three sprints and a developer. I built the cancellable SOS countdown, trusted-contact ranking, and notes that show if they have been altered, using a hash chain that carries through to the exported PDF.</p>
-    <p class="stack">Kotlin, Jetpack Compose, Room with SQLCipher, Firebase, TypeScript</p>
+    <p class="what">Someone living with abuse can call for help, and keep a record nobody can quietly rewrite.</p>
+    <p>An alert waits a few seconds in case it was a mistake, then goes to the people they trust, in the order they chose. And if anyone edits their notes later, it shows.</p>
+    <p>Five of us built this Android app for our software engineering course, with input from Warriors Way Forward. I was the Scrum Master, and I built those three parts.</p>
+    <details><summary>What’s under the hood</summary><p>Kotlin, Jetpack Compose, an encrypted database, Firebase and TypeScript. The notes use a hash chain that carries through to the exported PDF.</p></details>
   </div>
   <aside>
     <h3 class="big">Try to change a note</h3>
@@ -76,17 +86,18 @@
       <li><label for="n3">Note 3</label><input id="n3" value="Friday: told my sister" autocomplete="off"><code></code></li>
     </ol>
     <p class="verdict"><span id="verdict" role="status">Each note is locked to the one before it.</span> <button id="restore" hidden>Put it back</button></p>
-    <p class="small">A small demo of the idea with made-up notes, not the app itself. I don’t show its screens, because it protects people by not looking like what it is.</p>
+    <p class="small">A small demo with made-up notes. I keep the app’s own screens off this page to protect the people it’s for.</p>
   </aside>
 </article>
 
 <article class="band trend">
   <div class="text">
     <h2>TrendTrace</h2>
-    <p class="what">Pick any place on Earth and see whether its climate is really changing.</p>
-    <p>I built this on my own for NASA Space Apps 2026. A Python pipeline reduces 231 GB of NASA and NOAA records to small static tiles, so the browser can run the statistics with no server behind it. A slope can look convincing and still be noise, so every result comes with a significance test corrected for years that resemble each other.</p>
-    <p class="stack">TypeScript, React, MapLibre GL, Python, xarray, SciPy, Cloudflare Workers</p>
-    <p class="go"><a href="https://trendtrace.earth-trend-detective-frontend.workers.dev">Open the globe</a> <a href="https://github.com/singhg349-wq/earth-trend-detective">Read the code</a></p>
+    <p class="what">Find out if the place you live is really warming, or just had a few odd years.</p>
+    <p>Climate numbers are easy to cherry-pick. Choose anywhere on Earth and TrendTrace tells you in plain words whether the change is real. When the evidence is weak, it says so.</p>
+    <p>I built it on my own for NASA Space Apps 2026, and the globe at the top of this page runs on its results.</p>
+    <p class="go"><a href="https://trendtrace.earth-trend-detective-frontend.workers.dev">Try your hometown</a> <a href="https://github.com/singhg349-wq/earth-trend-detective">See the code</a></p>
+    <details><summary>What’s under the hood</summary><p>Python boils 231 GB of NASA and NOAA records down to small files, so the statistics run in your browser with no server. TypeScript, React and MapLibre on the front.</p></details>
   </div>
   <figure><img src="img/trendtrace.webp" width="1440" height="900" alt="TrendTrace showing Alberta winter temperature: plus 0.176 degrees per decade, marked No clear trend, with a p-value of 0.289." loading="lazy"></figure>
 </article>
@@ -94,10 +105,11 @@
 <article class="band yard flip">
   <div class="text">
     <h2>YardSense</h2>
-    <p class="what">Should a construction company move, rent or buy its next machine?</p>
-    <p>Five of us built this in one weekend at natHacks 2026. The idea was mine, and a construction professional helped us understand where equipment planning breaks down. I also built the cost model, the backtest, the exact-solver comparison and most of the interface. YardSense prices every option for the whole company group, explains the cost behind each pick, and replans when a project slips.</p>
-    <p class="stack">Python, FastAPI, SQLite, PuLP, React, Leaflet</p>
-    <p class="go"><a href="https://github.com/singhg349-wq/yardsense-nathacks26">Read the code</a></p>
+    <p class="what">Stop paying to rent a machine your own company already has.</p>
+    <p>When a job needs a lift, the right one may be sitting idle at a sister company. YardSense says whether to move it, rent one or buy one, shows what each choice costs, and changes its answer when a project slips.</p>
+    <p>It was my idea, and five of us built it in one weekend at natHacks 2026. A construction professional helped us see where this planning breaks down. It’s a prototype running on made-up projects.</p>
+    <p class="go"><a href="https://github.com/singhg349-wq/yardsense-nathacks26">See the code</a></p>
+    <details><summary>What’s under the hood</summary><p>Python, FastAPI, SQLite and React. I built the cost model, checked its picks against an exact solver, and made most of the interface.</p></details>
   </div>
   <figure><img src="img/yardsense.webp" width="1440" height="900" alt="YardSense timeline after one project slips six weeks: two recommendations change and the affected rentals are listed." loading="lazy"></figure>
 </article>
@@ -105,20 +117,34 @@
 <article class="band digest flip">
   <div class="text">
     <h2>Wireless District Digest</h2>
-    <p class="what">One page that tells a district manager where selling time went.</p>
-    <p>I sold phones at Staples and kept seeing wireless staff pulled onto cash. This tool reads four weekly exports, adds up the lost hours for ten stores, checks every self-reported sales form, and drafts the correction emails. I pitched it to my district manager with a four-week pilot plan.</p>
-    <p class="stack">Python standard library only, tested on data with planted mistakes</p>
-    <p class="go"><a href="https://singhg349-wq.github.io/retail-wireless-digest/example_output/digest.html">See a sample report</a> <a href="https://github.com/singhg349-wq/retail-wireless-digest">Read the code</a></p>
+    <p class="what">Show a manager where the selling hours went, so salespeople can get back to selling.</p>
+    <p>I sold phones at Staples and kept watching wireless staff get pulled onto cash. This turns the week’s files into one page: which stores lost the most time, and which sales forms need fixing, with the emails already drafted.</p>
+    <p>I pitched it to my district manager with a plan to try it for four weeks. The report here uses made-up stores.</p>
+    <p class="go"><a href="https://singhg349-wq.github.io/retail-wireless-digest/example_output/digest.html">See a sample report</a> <a href="https://github.com/singhg349-wq/retail-wireless-digest">See the code</a></p>
+    <details><summary>What’s under the hood</summary><p>Python with nothing extra to install, tested on data with mistakes planted on purpose.</p></details>
   </div>
   <figure><img src="img/digest.webp" width="1440" height="1094" alt="Digest report with made-up data: 29 hours of wireless time spent on cash or shipping, by store." loading="lazy"></figure>
 </article>
 
+<section class="band shelf" id="library" aria-labelledby="lib-h">
+  <div>
+    <h2 id="lib-h">On my shelf</h2>
+    <p class="what">War, attention, and what a mind even is.</p>
+    <a class="btn" href="library/index.html">Walk into my library</a>
+  </div>
+  <a class="trio" href="library/index.html" aria-hidden="true" tabindex="-1">
+    <span class="book" style="--c:#ff5a4a;--k:#260a12;--w:1;--d:.2"><b><em>On War</em><small>Carl von Clausewitz</small></b><i></i><u></u></span>
+    <span class="book" style="--c:#1c0d1e;--k:#ffe6da;--w:1;--d:.13"><b><em>The Shallows</em><small>Nicholas Carr</small></b><i></i><u></u></span>
+    <span class="book" style="--c:#43202d;--k:#ffe6da;--w:1;--d:.17;--e:.142"><b><em>Meditations</em><small>Marcus Aurelius</small></b><i></i><u></u></span>
+  </a>
+</section>
+
 <section class="band more" aria-labelledby="more-h">
   <h2 id="more-h">Smaller things</h2>
   <ul>
-    <li><h3><a href="https://github.com/singhg349-wq/coding-fundamentals">CPU scheduler in C</a></h3><p>First-come-first-served and round robin scheduling, checked for leaks and memory errors on every push.</p></li>
-    <li><h3><a href="https://github.com/singhg349-wq/singhg349-wq/tree/main/projects/eager">EAGER, a paper brought to life</a></h3><p>A browser demo of a research paper on how teams of software agents can remember earlier failures.</p></li>
-    <li><h3><a href="https://github.com/singhg349-wq/singhg349-wq/tree/main/projects/alberta-model">The Alberta Model</a></h3><p>Workforce strategy for the ATB × ESA case competition. I was the only computer science student on a team of four.</p></li>
+    <li><h3><a href="https://github.com/singhg349-wq/coding-fundamentals">CPU scheduler in C</a></h3><p>A small program that decides which job a computer should run next, and shows why the order matters.</p></li>
+    <li><h3><a href="https://github.com/singhg349-wq/singhg349-wq/tree/main/projects/eager">EAGER, a paper brought to life</a></h3><p>A research paper about software that remembers what failed last time, turned into something you can click through.</p></li>
+    <li><h3><a href="https://github.com/singhg349-wq/singhg349-wq/tree/main/projects/alberta-model">The Alberta Model</a></h3><p>A plan for Alberta’s workforce, made for the ATB × ESA case competition. I was the only computer science student on a team of four.</p></li>
     <li><h3>Kaeru Quest</h3><p>A puzzle platformer in Godot about a frog ninja. I was project manager and a programmer on a team of four.</p></li>
   </ul>
 </section>
@@ -146,5 +172,6 @@
 <script src="globe.js"></script>
 <script src="field.js"></script>
 <script src="chain.js"></script>
+<script src="stack.js"></script>
 </body>
 </html>

@@ -1,18 +1,23 @@
-// A field of dots drawn with WebGL. On the home page the dots start as a globe and
-// land as the word MAIA while you scroll. On the club page they burst out of one dot.
+// A field of dots drawn with WebGL. On the home page one long scroll turns the globe to
+// India, flies a trail to Edmonton, then breaks the globe apart into the word MAIA.
+// On the club page the dots burst out of a single dot. With reduced motion the globe
+// just sits in the first screen and the sections stack like a normal page.
 (() => {
   const canvas = document.getElementById('field');
   const gl = canvas.getContext('webgl', { antialias: true, premultipliedAlpha: true });
   const root = document.documentElement;
+  const stage = document.getElementById('stage');
   if (!gl) return;
   const home = typeof GLOBE !== 'undefined';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const RAD = Math.PI / 180;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = (v, a, b) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
 
   // Colours for each band of warming, in thousandths of a degree per decade.
   const LIMITS = [-150, -40, 60, 130, 200, 280, 380, 520];
-  const COLOURS = ['3fb6e8', '7fcfec', 'bfe3ee', 'ffe6da', 'ffc0a8', 'ff9474', 'ff6a55', 'ff4048', 'ff2f6d']
+  const COLOURS = ['7d6a84', '9d8ba3', 'cbbcc9', 'ffe9df', 'ffcdb9', 'ffa78f', 'ff8370', 'ff6a59', 'ff5a4a']
     .map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
 
   const sphere = [], look = [];
@@ -36,6 +41,19 @@
   }
   const count = sphere.length / 3;
 
+  // The trail between the two places I have called home, raised off the ground.
+  const INDIA = { lat: 28.6, lon: 77.2 }, EDMONTON = { lat: 53.5, lon: -113.5 };
+  const point = p => [Math.cos(p.lat * RAD) * Math.sin(p.lon * RAD), Math.sin(p.lat * RAD), Math.cos(p.lat * RAD) * Math.cos(p.lon * RAD)];
+  const trail = [], TRAIL = 420;
+  {
+    const a = point(INDIA), b = point(EDMONTON), w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
+    for (let i = 0; i < TRAIL; i++) {
+      const f = i / (TRAIL - 1), lift = 1.012 + 0.2 * Math.sin(Math.PI * f);
+      const ka = Math.sin((1 - f) * w) / Math.sin(w) * lift, kb = Math.sin(f * w) / Math.sin(w) * lift;
+      trail.push(a[0] * ka + b[0] * kb, a[1] * ka + b[1] * kb, a[2] * ka + b[2] * kb, f);
+    }
+  }
+
   const program = (vs, fs) => {
     const p = gl.createProgram();
     [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, src]) => {
@@ -50,8 +68,8 @@
 
   const dots = program(`
     attribute vec3 ball; attribute vec4 paint; attribute float seed; attribute vec2 word;
-    uniform vec2 res, mid, off, mouse; uniform vec4 rot;
-    uniform float radius, unit, cell, morph, edge, time, dpr;
+    uniform vec2 res, mid, mouse; uniform vec4 rot;
+    uniform float radius, unit, cell, morph, wipe, time, dpr;
     varying vec4 colour;
     void main() {
       float x = ball.x * rot.x + ball.z * rot.y;
@@ -60,11 +78,11 @@
       float y = ball.y * rot.z - z0 * rot.w;
       float t = smoothstep(seed * .42, seed * .42 + .58, morph);
       vec2 a = mid + vec2(x, -y) * radius;
-      vec2 b = word + off;
+      vec2 b = word;
       b.y += sin(time * 1.3 + word.x * .011) * 3.0 * t;
       vec2 way = b - a;
       float air = sin(3.14159 * t);
-      vec2 p = mix(a, b, t) + vec2(-way.y, way.x) * air * (seed - .5) * .75;
+      vec2 p = mix(a, b, t) + vec2(-way.y, way.x) * air * (seed - .5) * .6;
       vec2 push = p - mouse;
       float d = length(push);
       p += push / max(d, 1.) * (1. - smoothstep(0., 150., d)) * 58. * t;
@@ -73,7 +91,7 @@
       gl_Position = vec4(p.x / res.x * 2. - 1., 1. - p.y / res.y * 2., 0., 1.);
       gl_PointSize = s * 2. * dpr;
       vec3 ink = vec3(.149, .039, .071);
-      colour = vec4(p.y > edge ? ink : paint.rgb, mix(front, 1., t));
+      colour = vec4(mix(paint.rgb, ink, smoothstep(-14., 14., wipe - length(p - mid))), mix(front, 1., t));
     }`, `
     varying vec4 colour;
     void main() {
@@ -98,6 +116,33 @@
       vec3 c = body * inside + vec3(1., .42, .42) * glow;
       gl_FragColor = vec4(c, inside + glow * .4) * fade;
     }`);
+  // A coral circle that grows from behind the globe until it fills the screen.
+  const flood = home && program(`
+    attribute vec2 corner; varying vec2 at; uniform vec2 res;
+    void main() { at = (corner * .5 + .5) * res; gl_Position = vec4(corner.x, -corner.y, 0., 1.); }`, `
+    uniform vec2 mid; uniform float wipe; varying vec2 at;
+    void main() { float a = smoothstep(-1., 1., wipe - length(at - mid)); gl_FragColor = vec4(vec3(1., .353, .29) * a, a); }`);
+
+  const route = home && program(`
+    attribute vec4 spot; uniform vec2 res, mid; uniform vec4 rot; uniform float radius, head, fade, dpr, pins;
+    varying float alpha;
+    void main() {
+      float x = spot.x * rot.x + spot.z * rot.y, z0 = spot.z * rot.x - spot.x * rot.y;
+      float z = spot.y * rot.w + z0 * rot.z, y = spot.y * rot.z - z0 * rot.w;
+      vec2 p = mid + vec2(x, -y) * radius;
+      gl_Position = vec4(p.x / res.x * 2. - 1., 1. - p.y / res.y * 2., 0., 1.);
+      float lead = 1. - smoothstep(0., .07, abs(spot.w - head));
+      gl_PointSize = (pins > .5 ? max(13., radius * .055) : 3.2 + lead * 5.) * dpr;
+      alpha = step(spot.w, head + .0005) * fade * (z > 0. || x * x + y * y > 1. ? 1. : 0.);
+    }`, `
+    varying float alpha; uniform float pins;
+    void main() {
+      float d = length(gl_PointCoord - .5);
+      float a = (1. - smoothstep(.42, .5, d)) * alpha;
+      if (pins > .5) a *= max(1. - smoothstep(.17, .22, d), smoothstep(.34, .38, d));
+      if (a < .01) discard;
+      gl_FragColor = vec4(vec3(1., .96, .93) * a, a);
+    }`);
   if (!dots) return;
   root.classList.add('gl');
 
@@ -108,12 +153,13 @@
     return b;
   };
   const sphereBuf = buffer(sphere), lookBuf = buffer(look), cornerBuf = buffer([-1, -1, 1, -1, -1, 1, 1, 1]);
+  const trailBuf = buffer(trail), pinBuf = buffer([...point(INDIA), 0, ...point(EDMONTON), 1].map((v, i) => i % 4 === 3 ? v : v * 1.012));
   const wordBuf = gl.createBuffer();
   const uniforms = new Map();
   const at = (p, name) => {
-    const key = (p === dots ? 'd' : 'b') + name;
-    if (!uniforms.has(key)) uniforms.set(key, gl.getUniformLocation(p, name));
-    return uniforms.get(key);
+    if (!uniforms.has(p)) uniforms.set(p, {});
+    const known = uniforms.get(p);
+    return name in known ? known[name] : (known[name] = gl.getUniformLocation(p, name));
   };
   const feed = (p, name, buf, size, stride = 0, offset = 0) => {
     const loc = gl.getAttribLocation(p, name);
@@ -122,20 +168,26 @@
     gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset);
   };
 
-  const stageMaia = document.getElementById('maia');
-  let W = 0, H = 0, dpr = 1, radius = 0, midX = 0, midY = 0, cell = 2;
+  // Each panel of the opening fades in and out over its own stretch of the scroll.
+  const panels = home ? [['hero', -1, -1, 0.05, 0.12], ['india', 0.17, 0.24, 0.36, 0.42], ['edmonton', 0.5, 0.57, 0.67, 0.73], ['maia', 0.87, 0.94, 2, 3]]
+    .map(([id, ...at]) => ({ el: document.getElementById(id), at, shown: -1 })) : [];
+  let W = 0, H = 0, P = 0, dpr = 1, radius = 0, midX = 0, midY = 0, cell = 2, pinned = false, laid = '';
   let turn = 100 * RAD, tilt = 38 * RAD, spin = 0;
-  let held = null, pointing = false, visible = true, frame = 0, last = 0, born = 0, morph = 0;
+  let held = null, pointing = false, visible = true, frame = 0, last = 0, born = 0, morph = 0, goal = 0, now01 = 0;
+  let turnNow = turn, tiltNow = tilt;
   let mouse = [-9999, -9999];
 
   // Fill the letters with exactly one place per dot.
   function layWord() {
-        const gutter = Math.max(W * 0.06, 20), boxW = W - gutter * 2;
-    const top = Math.max(H * 0.1, 64);
+        const key = `${W}x${P}`;
+    if (key === laid) return;
+    laid = key;
+    const gutter = Math.max(W * 0.06, 20), boxW = W - gutter * 2;
+    const top = Math.max(P * 0.1, 64);
     // Stay clear of the text under the word, however tall it is on this screen.
-    const boxH = Math.max(60, Math.min(H * 0.5, document.querySelector('.row').offsetTop - top - 24));
+    const boxH = Math.max(60, Math.min(P * 0.5, document.querySelector('.row').offsetTop - top - 24));
     const pad = document.createElement('canvas');
-    pad.width = Math.ceil(W); pad.height = Math.ceil(H);
+    pad.width = Math.ceil(W); pad.height = Math.ceil(P);
     const c = pad.getContext('2d', { willReadFrequently: true });
     const font = px => `900 ${px}px Anybody, Impact, sans-serif`;
     try { c.fontStretch = 'ultra-expanded'; } catch { /* older browsers use the normal width */ }
@@ -163,9 +215,13 @@
     for (let i = 0; i < 14; i++) { const g = (lo + hi) / 2; spots(g).length > count ? lo = g : hi = g; }
     const list = spots(hi);
     cell = hi * 0.47;
-    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    // Pair dots and places from left to right, loosely, so the flight reads as one sweep.
+    const loose = (n, x) => Array.from({ length: n }, (_, i) => [i, x(i) + (Math.random() - 0.5) * 0.9]).sort((a, b) => a[1] - b[1]).map(v => v[0]);
+    const lon = EDMONTON.lon * RAD, wide = boxW / 2;
+    const from = loose(count, i => sphere[i * 3] * Math.cos(lon) - sphere[i * 3 + 2] * Math.sin(lon));
+    const to = loose(list.length, i => (list[i][0] - W / 2) / wide);
     const word = new Float32Array(count * 2);
-    if (list.length) for (let i = 0; i < count; i++) word.set(list[i % list.length], i * 2);
+    if (list.length) from.forEach((dot, i) => word.set(list[to[Math.floor(i * list.length / count)]], dot * 2));
     gl.bindBuffer(gl.ARRAY_BUFFER, wordBuf);
     gl.bufferData(gl.ARRAY_BUFFER, word, gl.STATIC_DRAW);
   }
@@ -173,40 +229,60 @@
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     if (!W || !H) return;
+    pinned = home && !still.matches;
+    root.classList.toggle('pinned', pinned);
+    P = home ? document.getElementById('maia').clientHeight : H;
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     if (home) {
       const phone = W < 860;
-      radius = phone ? Math.min(W * 0.53, H * 0.32) : Math.min(W * 0.36, H * 0.66);
-      midX = phone ? W * 0.56 : W * 0.755;
-      midY = phone ? radius + 58 : H * 0.5;
-    } else { radius = 7; midX = W / 2; midY = H * 0.36; }
+      radius = phone ? Math.min(W * 0.46, P * 0.25) : Math.min(W * 0.36, P * 0.62);
+      midX = phone ? W * 0.56 : W * 0.74;
+      midY = phone ? radius + 62 : P * 0.5;
+    } else { radius = 7; midX = W / 2; midY = H * 0.36; P = H; }
     layWord();
     draw();
   }
 
   function draw() {
     if (!W) return;
-    const scroll = scrollY, stop = home ? stageMaia.offsetTop : 0;
+    let head = 0, wipe = -99, swell = 1;
     if (home) {
-      // On a phone the text sits under the globe, so the dots wait until it has scrolled by.
-      const start = W < 860 ? 0.42 : 0.1;
-      morph = clamp((scroll / stop - start) / (0.97 - start), 0, 1);
-      if (still.matches) morph = morph > 0.5 ? 1 : 0;
-      canvas.style.cursor = morph > 0.95 ? 'pointer' : '';
-    } else morph = still.matches ? 1 : clamp((performance.now() - born - 350) / 2300, 0, 1);
-    const cy = midY - (home ? scroll : 0);
+      // Turn to India, then up over the pole to Edmonton, then let go.
+      const there = ease(now01, 0.07, 0.24), back = ease(now01, 0.38, 0.58);
+      let india = -INDIA.lon * RAD;
+      india += Math.round((turn - india) / (2 * Math.PI)) * 2 * Math.PI;
+      turnNow = mix(mix(turn, india, there), india - (360 + EDMONTON.lon - INDIA.lon) * RAD, back);
+      tiltNow = mix(mix(tilt, 20 * RAD, there), 42 * RAD, back) + Math.sin(Math.PI * back) * 0.42;
+      head = back;
+      morph = pinned ? clamp((now01 - 0.7) / 0.24, 0, 1) : 0;
+      swell = 1 + 0.06 * Math.sin(Math.PI * back) + 0.05 * there;
+      wipe = ease(now01, 0.71, 0.92) * Math.hypot(Math.max(midX, W - midX), Math.max(midY, H - midY)) * 1.06 - 12;
+      canvas.style.cursor = morph > 0.95 ? 'pointer' : now01 > 0.06 ? 'default' : '';
+    } else {
+      turnNow = turn; tiltNow = tilt;
+      morph = still.matches ? 1 : clamp((performance.now() - born - 350) / 2300, 0, 1);
+    }
+    const size = radius * swell, rot = [Math.cos(turnNow), Math.sin(turnNow), Math.cos(tiltNow), Math.sin(tiltNow)];
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    if (flood && wipe > 0) {
+      gl.useProgram(flood);
+      feed(flood, 'corner', cornerBuf, 2);
+      gl.uniform2f(at(flood, 'res'), W, H);
+      gl.uniform2f(at(flood, 'mid'), midX, midY);
+      gl.uniform1f(at(flood, 'wipe'), wipe);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
     if (ball && morph < 0.2) {
       gl.useProgram(ball);
       feed(ball, 'corner', cornerBuf, 2);
       gl.uniform2f(at(ball, 'res'), W, H);
-      gl.uniform2f(at(ball, 'mid'), midX, cy);
-      gl.uniform1f(at(ball, 'radius'), radius);
+      gl.uniform2f(at(ball, 'mid'), midX, midY);
+      gl.uniform1f(at(ball, 'radius'), size);
       gl.uniform1f(at(ball, 'fade'), 1 - morph * 5);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
@@ -216,18 +292,50 @@
     feed(dots, 'seed', lookBuf, 1, 20, 16);
     feed(dots, 'word', wordBuf, 2);
     gl.uniform2f(at(dots, 'res'), W, H);
-    gl.uniform2f(at(dots, 'mid'), midX, cy);
-    gl.uniform2f(at(dots, 'off'), 0, home ? Math.max(0, stop - scroll) : 0);
+    gl.uniform2f(at(dots, 'mid'), midX, midY);
     gl.uniform2f(at(dots, 'mouse'), ...(still.matches ? [-9999, -9999] : mouse));
-    gl.uniform4f(at(dots, 'rot'), Math.cos(turn), Math.sin(turn), Math.cos(tilt), Math.sin(tilt));
-    gl.uniform1f(at(dots, 'radius'), radius);
-    gl.uniform1f(at(dots, 'unit'), home ? radius * GLOBE.step * RAD : 3);
+    gl.uniform4f(at(dots, 'rot'), ...rot);
+    gl.uniform1f(at(dots, 'radius'), size);
+    gl.uniform1f(at(dots, 'unit'), home ? size * GLOBE.step * RAD : 3);
     gl.uniform1f(at(dots, 'cell'), cell);
     gl.uniform1f(at(dots, 'morph'), morph);
-    gl.uniform1f(at(dots, 'edge'), home ? stop - scroll : -1);
+    gl.uniform1f(at(dots, 'wipe'), wipe);
     gl.uniform1f(at(dots, 'time'), still.matches ? 0 : performance.now() / 1000);
     gl.uniform1f(at(dots, 'dpr'), dpr);
     gl.drawArrays(gl.POINTS, 0, count);
+    const seen = pinned ? ease(now01, 0.17, 0.23) * (1 - ease(now01, 0.68, 0.73)) : 0;
+    if (route && seen > 0) {
+      gl.useProgram(route);
+      gl.uniform2f(at(route, 'res'), W, H);
+      gl.uniform2f(at(route, 'mid'), midX, midY);
+      gl.uniform4f(at(route, 'rot'), ...rot);
+      gl.uniform1f(at(route, 'radius'), size);
+      gl.uniform1f(at(route, 'head'), head);
+      gl.uniform1f(at(route, 'fade'), seen);
+      gl.uniform1f(at(route, 'dpr'), dpr);
+      [[trailBuf, TRAIL, 0], [pinBuf, 2, 1]].forEach(([buf, n, pins]) => {
+        feed(route, 'spot', buf, 4);
+        gl.uniform1f(at(route, 'pins'), pins);
+        if (pins || head > 0) gl.drawArrays(gl.POINTS, 0, n);
+      });
+    }
+  }
+
+  function showPanels() {
+    panels.forEach(p => {
+      const [a, b, c, d] = p.at;
+      const inn = a < 0 ? 1 : ease(now01, a, b), out = ease(now01, c, d);
+      const amount = pinned ? inn * (1 - out) : 1;
+      if (Math.abs(amount - p.shown) < 0.0005) return;
+      p.shown = amount;
+      p.el.style.opacity = amount;
+      p.el.style.transform = pinned ? `translate3d(0,${((1 - inn) * 46 - out * 46).toFixed(2)}px,0)` : '';
+      p.el.classList.toggle('off', amount < 0.4);
+    });
+  }
+
+  function aim() {
+    goal = pinned ? clamp((scrollY - stage.offsetTop) / (stage.offsetHeight - canvas.offsetHeight), 0, 1) : 0;
   }
 
   function run() {
@@ -237,10 +345,15 @@
     frame = 0;
     const dt = Math.min(50, now - last);
     last = now;
+    // Glide toward the scroll position instead of jumping with each wheel notch.
+    aim();
+    now01 = pinned ? now01 + (goal - now01) * (1 - Math.exp(-dt / 110)) : 0;
+    if (Math.abs(goal - now01) < 0.00005) now01 = goal;
     if (!held && !pointing) {
       spin *= Math.pow(0.996, dt);
-      turn += (spin - (still.matches ? 0 : 0.00005)) * dt;
+      if (now01 < 0.05) turn += (spin - (still.matches ? 0 : 0.00005)) * dt;
     }
+    if (home) showPanels();
     draw();
     if (!still.matches || Math.abs(spin) > 1e-6) run();
   }
@@ -248,7 +361,7 @@
   // Which place on the globe is under the pointer.
   function place(x, y) {
     x = (x - midX) / radius;
-    y = -(y - midY + scrollY) / radius;
+    y = -(y - midY) / radius;
     const d = x * x + y * y;
     if (!(d < 0.99)) return null; // also covers a pointer that moves before the first layout
     const z = Math.sqrt(1 - d);
@@ -267,8 +380,8 @@
   }
 
   const spot = e => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  const onGlobe = () => home && morph < 0.12;
-  addEventListener('pointermove', e => { mouse = spot(e); }, { passive: true });
+  const onGlobe = () => home && now01 < 0.05;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || morph > 0.9) mouse = spot(e); }, { passive: true });
   document.addEventListener('pointerleave', () => { mouse = [-9999, -9999]; });
   canvas.addEventListener('pointerdown', e => {
     if (!onGlobe()) return;
@@ -302,15 +415,22 @@
     run();
   };
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => canvas.addEventListener(n, e => { if (n !== 'pointerleave' || !held) release(e); }));
-  if (home) canvas.addEventListener('click', () => { if (morph > 0.95) location.href = document.getElementById('club').href; });
+  if (home) canvas.addEventListener('click', () => { if (home && morph > 0.95) location.href = document.getElementById('club').href; });
+
+  // Keyboard users who tab into a panel that is not on screen yet are taken to it.
+  panels.forEach((p, i) => p.el.addEventListener('focusin', e => {
+    if (!pinned || p.shown > 0.6 || !e.target.matches(':focus-visible')) return;
+    scrollTo(0, stage.offsetTop + [0, 0.3, 0.62, 1][i] * (stage.offsetHeight - canvas.offsetHeight));
+  }));
 
   addEventListener('scroll', run, { passive: true });
   document.addEventListener('visibilitychange', run);
-  still.addEventListener('change', run);
+  still.addEventListener('change', () => { resize(); panels.forEach(p => { p.shown = -1; }); run(); });
   new IntersectionObserver(list => { visible = list[0].isIntersecting; run(); }).observe(canvas);
   document.fonts.load('900 100px Anybody').catch(() => {}).then(() => {
     born = performance.now();
     new ResizeObserver(resize).observe(canvas);
+    resize(); aim(); now01 = goal;
     run();
   });
 })();
