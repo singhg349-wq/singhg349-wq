@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gurshmeer Singh</title>
+<meta name="description" content="Computer science student at MacEwan University in Edmonton. Climate statistics on a globe, an equipment planner, a personal-safety Android app, and the student club MAIA.">
+<meta property="og:title" content="Gurshmeer Singh">
+<meta property="og:description" content="Computer science student in Edmonton, looking for a Summer 2027 software internship.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://singhg349-wq.github.io/singhg349-wq/">
+<meta property="og:image" content="https://singhg349-wq.github.io/singhg349-wq/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c0d1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff5a4a'/%3E%3Ccircle cx='11' cy='12' r='7' fill='%23ffd3c2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#maia">MAIA</a>
+    <a href="#experience">Experience</a>
+    <a href="Gurshmeer_Singh_Resume.pdf">Resume</a>
+  </nav>
+  <canvas id="globe" role="img" aria-label="Globe drawn in dots. Each dot is coloured by how fast its air temperature changed from 1980 to 2025. The Arctic is warming fastest."></canvas>
+  <div class="intro">
+    <h1>Gurshmeer<br>Singh</h1>
+    <p class="lede">I study computer science at MacEwan University in Edmonton, and I’m looking for a software internship for Summer 2027.</p>
+    <p class="links">
+      <a class="btn" href="Gurshmeer_Singh_Resume.pdf">Get my resume</a>
+      <a href="https://github.com/singhg349-wq">GitHub</a>
+      <a href="https://www.linkedin.com/in/gurshmeer-singh-488264260/">LinkedIn</a>
+      <a href="mailto:gurshmeer115@gmail.com">Email</a>
+    </p>
+  </div>
+  <div class="readout">
+    <p id="read" aria-live="off"><strong>+0.19 °C</strong> per decade near Edmonton</p>
+    <div class="scale" aria-hidden="true"><span>cooling</span><i></i><span>warming</span></div>
+    <p class="note">Drag the globe, or point at a dot. These are the 1980–2025 trends my project TrendTrace computed from NASA MERRA-2 temperatures.</p>
+  </div>
+</header>
+
+<main id="work">
+
+<article class="band trend">
+  <div class="text">
+    <h2>TrendTrace</h2>
+    <p class="what">Pick any place on Earth and see whether its climate is really changing.</p>
+    <p>I built this on my own for NASA Space Apps 2026. A Python pipeline reduces 231 GB of NASA and NOAA records to small static tiles, so the browser can run the statistics with no server behind it. A slope can look convincing and still be noise, so every result comes with a significance test corrected for years that resemble each other.</p>
+    <p class="stack">TypeScript, React, MapLibre GL, Python, xarray, SciPy, Cloudflare Workers</p>
+    <p class="go"><a href="https://trendtrace.earth-trend-detective-frontend.workers.dev">Open the globe</a> <a href="https://github.com/singhg349-wq/earth-trend-detective">Read the code</a></p>
+  </div>
+  <figure><img src="img/trendtrace.webp" width="1440" height="900" alt="TrendTrace showing Alberta winter temperature: plus 0.176 degrees per decade, marked No clear trend, with a p-value of 0.289." loading="lazy"></figure>
+</article>
+
+<article class="band yard flip">
+  <div class="text">
+    <h2>YardSense</h2>
+    <p class="what">Should a construction company move, rent or buy its next machine?</p>
+    <p>Five of us built this in one weekend at natHacks 2026. The idea was mine, and it came from talking to people in the industry about where equipment planning breaks down. YardSense prices every option for the whole company group, explains the cost behind each pick, and replans when a project slips.</p>
+    <p class="stack">Python, FastAPI, SQLite, PuLP, React, Leaflet</p>
+    <p class="go"><a href="https://github.com/singhg349-wq/yardsense-nathacks26">Read the code</a></p>
+  </div>
+  <figure><img src="img/yardsense.webp" width="1440" height="1172" alt="YardSense equipment map of Edmonton with yards, job sites and a recommended telehandler move." loading="lazy"></figure>
+</article>
+
+<article class="band deals">
+  <div class="text">
+    <h2>D.E.A.L.S.</h2>
+    <p class="what">A private safety app for people facing domestic abuse.</p>
+    <p>A native Android app built by a team of five in our software engineering course, with input from Warriors Way Forward. I was Scrum Master across three sprints and a developer. My work includes the cancellable SOS countdown, ranking trusted contacts, and the emergency address on a survivor’s profile.</p>
+    <p class="stack">Kotlin, Jetpack Compose, Room with SQLCipher, Firebase, TypeScript</p>
+  </div>
+  <aside>
+    <p class="big">Why no screenshots?</p>
+    <p>The app protects people by not looking like what it is. Showing its screens here would work against the people it is for, so I’m happy to walk through it in a conversation instead.</p>
+  </aside>
+</article>
+
+<article class="band digest flip">
+  <div class="text">
+    <h2>Wireless District Digest</h2>
+    <p class="what">One page that tells a district manager where selling time went.</p>
+    <p>I sold phones at Staples and kept seeing wireless staff pulled onto cash. This tool reads four weekly exports, adds up the lost hours for ten stores, checks every self-reported sales form, and drafts the correction emails. I pitched it to my district manager with a four-week pilot plan.</p>
+    <p class="stack">Python standard library only, tested on data with planted mistakes</p>
+    <p class="go"><a href="https://singhg349-wq.github.io/retail-wireless-digest/example_output/digest.html">See a sample report</a> <a href="https://github.com/singhg349-wq/retail-wireless-digest">Read the code</a></p>
+  </div>
+  <figure><img src="img/digest.webp" width="1440" height="1094" alt="Digest report with made-up data: 29 hours of wireless time spent on cash or shipping, by store." loading="lazy"></figure>
+</article>
+
+<section class="band more" aria-labelledby="more-h">
+  <h2 id="more-h">Smaller things</h2>
+  <ul>
+    <li><h3><a href="https://github.com/singhg349-wq/coding-fundamentals">CPU scheduler and hash table in C</a></h3><p>First-come-first-served and round robin scheduling, plus an open-addressing hash table that resizes. Both run leak-free under Valgrind on every push.</p></li>
+    <li><h3><a href="https://github.com/singhg349-wq/singhg349-wq/tree/main/projects/eager">EAGER, a paper brought to life</a></h3><p>A browser demo of a research paper on how teams of software agents can remember earlier failures.</p></li>
+    <li><h3><a href="https://github.com/singhg349-wq/singhg349-wq/tree/main/projects/alberta-model">The Alberta Model</a></h3><p>Workforce strategy for the ATB × ESA case competition. I was the only computer science student on a team of four.</p></li>
+    <li><h3>Kaeru Quest</h3><p>A puzzle platformer in Godot about a frog ninja. I was project manager and a programmer on a team of four.</p></li>
+  </ul>
+</section>
+
+<section class="band maia" id="maia" aria-labelledby="maia-h">
+  <div>
+    <h2 id="maia-h">I started MAIA</h2>
+    <p class="what">The MacEwan Artificial Intelligence Alliance did not exist in August 2026. I founded it, wrote its constitution, and took it through students’ association approval.</p>
+  </div>
+  <dl>
+    <div><dt>30</dt><dd>students, up from just me</dd></div>
+    <div><dt>80+</dt><dd>people in the lecture where I pitched the club</dd></div>
+    <div><dt>2</dt><dd>events in the first term: a meet and greet, and a Pro Day booth</dd></div>
+  </dl>
+</section>
+
+<section class="band exp" id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <ol>
+    <li><h3>Wireless Sales Associate, Staples Canada</h3><p class="when">Jan 2026 to Dec 2026</p><p>Sold more than 50 wireless connections in a single month, part-time beside a full course load.</p></li>
+    <li><h3>Solutions Specialist, Prime Communications Canada</h3><p class="when">Aug 2025 to Jan 2026</p><p>Sold more than 100 phones in three months, and handled account setup, billing and troubleshooting.</p></li>
+    <li><h3>BSc Computer Science, minor in Cybersecurity, MacEwan University</h3><p class="when">Expected April 2028</p><p>Software engineering, data structures and algorithms, operating systems, systems programming, information security.</p></li>
+  </ol>
+  <p class="run">Away from the keyboard I run. I finished the Edmonton Marathon, all 42.2 km of it, in 2025 and again in 2026.</p>
+</section>
+</main>
+
+<footer class="band">
+  <p class="end">Hiring for Summer 2027?</p>
+  <p class="links">
+    <a class="btn" href="mailto:gurshmeer115@gmail.com">gurshmeer115@gmail.com</a>
+    <a href="https://www.linkedin.com/in/gurshmeer-singh-488264260/">LinkedIn</a>
+    <a href="https://github.com/singhg349-wq">GitHub</a>
+    <a href="Gurshmeer_Singh_Resume.pdf">Resume</a>
+  </p>
+</footer>
+<script src="globe.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,32 +1,39 @@
 # Gurshmeer Singh
 
-I study computer science at MacEwan University in Edmonton and lead the **MacEwan Artificial Intelligence Alliance (MAIA)**. My research interests in AI center on detecting patterns in noisy data and making recommendations that people can evaluate.
+Computer science student at MacEwan University in Edmonton, founder of the **MacEwan Artificial Intelligence Alliance (MAIA)**, and looking for a **software internship for Summer 2027**.
+
+**[Portfolio](https://singhg349-wq.github.io/singhg349-wq/)** · **[Resume](https://singhg349-wq.github.io/singhg349-wq/Gurshmeer_Singh_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/gurshmeer-singh-488264260/)** · **[Email](mailto:gurshmeer115@gmail.com)**
+
+[![A globe drawn in dots, coloured by how fast each place is warming](docs/img/card.png)](https://singhg349-wq.github.io/singhg349-wq/)
 
 ## Selected projects
 
-### TrendTrace · independent research software
+### [TrendTrace](https://github.com/singhg349-wq/earth-trend-detective) · [open the live globe](https://trendtrace.earth-trend-detective-frontend.workers.dev)
 
-I conceived and built TrendTrace independently for NASA Space Apps 2026. On the globe, you can compare how rainfall, temperature, haze and soil moisture change from one place to another. Sen’s slope estimates the rate of change. A Mann–Kendall test adjusted for autocorrelation checks whether a full-record trend is statistically significant. I checked winter rainfall in coastal Peru and Indonesia against NASA Giovanni and compared the browser calculations with a Python reference. [Repository](https://github.com/singhg349-wq/earth-trend-detective) · [Explore the globe](https://trendtrace.earth-trend-detective-frontend.workers.dev)
+Pick any place on Earth and see whether its rainfall, temperature, haze or soil moisture is really changing. I built it on my own for NASA Space Apps 2026. A Python pipeline turns 231 GB of NASA and NOAA records into static tiles, and the browser runs the trend tests, corrected for autocorrelation and checked against a SciPy reference.
 
-### EAGER · paper study and browser demonstration
+`TypeScript` `React` `MapLibre GL` `Python` `xarray` `SciPy` `Cloudflare Workers`
 
-What changes when a software team remembers a failed test from the previous sprint? I studied the EAGER paper and built a five-role browser demonstration around that question. I scripted the team’s decisions and ran the input checks in JavaScript. [See the demonstration and study](projects/eager/)
+### [YardSense](https://github.com/singhg349-wq/yardsense-nathacks26)
 
-### YardSense
+Should a construction group move, rent or buy its next machine? At natHacks 2026 I proposed the idea, talked to people in the industry about where equipment planning breaks down, and helped our five-person team define the problem. The tool ranks every option by group-wide cost and compares its greedy plan with an exact optimization.
 
-At natHacks 2026, I developed the idea, contacted people to learn where equipment planning broke down, and helped our five-person team define the problem. We built a tool that compares moving, renting and buying equipment across a construction group. It shows the cost behind each recommendation and compares a greedy allocation with an exact optimization on a fixed set of requests. [Team repository](https://github.com/singhg349-wq/yardsense-nathacks26)
+`Python` `FastAPI` `PuLP` `SQLite` `React` `Leaflet`
 
-### The Alberta Model · ATB × ESA Case Competition
+### D.E.A.L.S.
 
-As the only computer science student on a four-person team, I sourced charts and researched training time, technology adoption and business risks. We stress-tested a workforce strategy for Alberta, asking whether employers could adopt AI faster than workers could retrain. [Read the case study](projects/alberta-model/)
+A native Android personal-safety app for people facing domestic abuse, built by a team of five with input from Warriors Way Forward. I was Scrum Master for three sprints and a developer: the cancellable SOS countdown, trusted-contact ranking, and the emergency address on a survivor's profile. The code is private to protect the people it is for.
 
-## Systems, simulation & automation
+`Kotlin` `Jetpack Compose` `Room` `SQLCipher` `Firebase`
 
-- [**Coding Fundamentals (C & Python)**](https://github.com/singhg349-wq/coding-fundamentals) — Four foundational systems and discrete-event simulation projects verified with Valgrind and automated CI:
-  - [**CPU Scheduler Simulator (C)**](https://github.com/singhg349-wq/coding-fundamentals/tree/main/cpu-scheduler-simulator) — FCFS and Round Robin process scheduling with per-tick execution timelines, turnaround/response times, and context-switch counts.
-  - [**Hash Table & Postal Code Lookup (C)**](https://github.com/singhg349-wq/coding-fundamentals/tree/main/hash-table-postal-lookup) — Open-addressing hash table with linear probing, tombstone deletion, and integer load-factor resizing, paired with a Canadian postal-code lookup CLI.
-  - [**Bank Teller Queue Simulator (Python)**](https://github.com/singhg349-wq/coding-fundamentals/tree/main/bank-teller-queue-simulator) — Multi-teller, single-queue FIFO discrete-time simulation driven by a custom command language, tracking service and idle time per teller.
-  - [**War Card Game Simulator (Python)**](https://github.com/singhg349-wq/coding-fundamentals/tree/main/war-card-game-simulator) — Object-oriented card game engine with rich-comparison operator overloading, recursive tie resolution, and 52-card conservation tests.
-- [**Wireless District Digest (Python)**](https://github.com/singhg349-wq/retail-wireless-digest) — Turns weekly retail POS, carrier-activation and staffing exports into a one-page district report, sales-form audit and draft follow-up emails. [Sample report](https://singhg349-wq.github.io/retail-wireless-digest/example_output/digest.html)
+### [Wireless District Digest](https://github.com/singhg349-wq/retail-wireless-digest) · [sample report](https://singhg349-wq.github.io/retail-wireless-digest/example_output/digest.html)
 
-[Connect on LinkedIn](https://www.linkedin.com/in/gurshmeer-singh-488264260/)
+Turns a week of retail exports into one page for a district manager: selling time lost to cash, a check of every self-reported sales form, and draft correction emails. It is tested on generated data with planted mistakes.
+
+`Python` `standard library only`
+
+## Also here
+
+- [**Coding Fundamentals**](https://github.com/singhg349-wq/coding-fundamentals): a CPU scheduler and an open-addressing hash table in C, checked with Valgrind, plus two Python simulations.
+- [**EAGER**](projects/eager/): a paper study and browser demonstration of how a team can learn from earlier failures.
+- [**The Alberta Model**](projects/alberta-model/): workforce strategy for the ATB × ESA case competition, where I was the only computer science student on a team of four.
