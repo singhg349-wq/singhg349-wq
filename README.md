@@ -22,7 +22,7 @@ Pick any place on Earth and see whether its rainfall, temperature, haze or soil 
 
 ### [YardSense](https://github.com/singhg349-wq/yardsense-nathacks26)
 
-Should a construction group move, rent or buy its next machine? At natHacks 2026 I proposed the idea, talked to people in the industry about where equipment planning breaks down, and built the cost model, data connectors, backtest and most of the interface with our five-person team. The tool ranks every option by group-wide cost and compares its greedy plan with an exact optimization.
+Should a construction group move, rent or buy its next machine? At natHacks 2026 I proposed the idea, shaped the problem with guidance from a construction professional, and built the cost model, data connectors, backtest and most of the interface with our five-person team. The tool ranks every option by group-wide cost and compares its greedy plan with an exact optimization.
 
 `Python` `FastAPI` `PuLP` `SQLite` `React` `Leaflet`
 
@@ -34,6 +34,6 @@ Turns a week of retail exports into one page for a district manager: selling tim
 
 ## Also here
 
-- [**Coding Fundamentals**](https://github.com/singhg349-wq/coding-fundamentals): a CPU scheduler and an open-addressing hash table in C, checked with Valgrind, plus two Python simulations.
+- [**Coding Fundamentals**](https://github.com/singhg349-wq/coding-fundamentals): a CPU scheduler in C, checked with Valgrind, plus two Python simulations.
 - [**EAGER**](projects/eager/): a paper study and browser demonstration of how a team can learn from earlier failures.
 - [**The Alberta Model**](projects/alberta-model/): workforce strategy for the ATB × ESA case competition, where I was the only computer science student on a team of four.
