@@ -47,6 +47,7 @@ article h2,.more h2,.maia h2,.exp h2{font-size:clamp(2.1rem,4.6vw,4.3rem);font-s
 .go a{padding:10px 0}
 figure{margin:0 calc(-1*max(6vw,20px)) 0 0}
 figure img{border-radius:14px 0 0 14px;box-shadow:0 30px 60px -20px #0007}
+.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .flip figure{order:-1;margin:0 0 0 calc(-1*max(6vw,20px))}
 .flip figure img{border-radius:0 14px 14px 0}
 .trend{--bg:#ff5a4a;--fg:#260a12}
@@ -77,7 +78,7 @@ footer{background:var(--paper);color:var(--plum)}
   #globe{position:relative;grid-row:2;top:0;right:0;transform:none;width:min(118vw,620px);margin:8px -9vw 0;justify-self:center;max-width:none}
   .intro{grid-row:3;padding-block:8px 32px}
   .readout{grid-row:4}
-  article{grid-template-columns:minmax(0,1fr)}
+  article,.flip{grid-template-columns:minmax(0,1fr)}
   .flip figure{order:0;margin:0 calc(-1*max(6vw,20px)) 0 0}
   .flip figure img{border-radius:14px 0 0 14px}
   .deals aside{justify-self:stretch}
