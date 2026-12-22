@@ -2,9 +2,9 @@
 
 Computer science student at MacEwan University in Edmonton, founder of the **MacEwan Artificial Intelligence Alliance (MAIA)**, and looking for a **software internship for Summer 2027**.
 
-**[Portfolio](https://singhg349-wq.github.io/singhg349-wq/)** · **[Resume](https://singhg349-wq.github.io/singhg349-wq/Gurshmeer_Singh_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/gurshmeer-singh-488264260/)** · **[Email](mailto:gurshmeer115@gmail.com)**
+**[Resume](docs/Gurshmeer_Singh_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/gurshmeer-singh-488264260/)** · **[Email](mailto:gurshmeer115@gmail.com)**
 
-[![A globe drawn in dots, coloured by how fast each place is warming](docs/img/card.png)](https://singhg349-wq.github.io/singhg349-wq/)
+[![A globe drawn in dots, coloured by how fast each place is warming](docs/img/card.png)](https://trendtrace.earth-trend-detective-frontend.workers.dev)
 
 ## Selected projects
 
